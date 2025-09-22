@@ -1,0 +1,16 @@
+apiVersion: v2
+name: k8s-refresher
+description: Helm chart for deploying the k8s-refresher
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+
+dependencies:
+  - name: postgresql
+    repository: https://charts.bitnami.com/bitnami
+    version: 15.x.x
+    condition: postgresql.enabled
+  - name: pgadmin4
+    repository: https://helm.runix.net
+    version: 1.x.x
+    condition: pgadmin4.enabled

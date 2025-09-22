@@ -1,0 +1,97 @@
+global:
+  imagePullSecrets: []
+  labels: {}
+
+app:
+  enabled: true
+  replicaCount: 2
+  image:
+    repository: kaanyalti760/k8s-refresher-app
+    tag: latest
+    pullPolicy: IfNotPresent
+  service:
+    type: ClusterIP
+    port: 80
+    targetPort: 8080
+  env:
+    PORT: "8080"
+  resources: {}
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+  route:
+    enabled: true
+    hostnames:
+      - app.localhost
+
+auth:
+  enabled: true
+  replicaCount: 2
+  image:
+    repository: kaanyalti760/k8s-refresher-auth
+    tag: latest
+    pullPolicy: IfNotPresent
+  service:
+    type: ClusterIP
+    port: 80
+    targetPort: 8080
+  env:
+    PORT: "8080"
+  resources: {}
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+  route:
+    enabled: true
+    hostnames:
+      - auth.localhost
+
+gateway:
+  name: traefik-gateway
+  namespace: traefik
+
+postgresql:
+  enabled: true
+  auth:
+    postgresPassword: changeme-postgres
+    # Convenience fields (chart defaults). Init scripts below create explicit users/databases
+    username: appuser
+    password: changeme
+  credentials:
+    admin:
+      username: admin_user
+      password: changeme-admin
+    auth:
+      username: auth_user
+      password: changeme-auth
+      database: auth_db
+    app:
+      username: app_user
+      password: changeme-app
+      database: app_db
+  primary:
+    persistence:
+      enabled: true
+      size: 1Gi
+    initdb:
+      scriptsSecret: pg-init-scripts
+
+pgadmin4:
+  enabled: true
+  env:
+    email: admin@example.com
+    password: changeme
+  service:
+    type: ClusterIP
+  serverDefinitions:
+    enabled: true
+    servers:
+      admin:
+        Name: Postgres Admin
+        Group: Servers
+        Host: k8s-refresher-postgresql.k8s-refresher.svc.cluster.local
+        Port: 5432
+        MaintenanceDB: postgres
+        Username: admin_user
+        Password: changeme-admin
+        SSLMode: disable

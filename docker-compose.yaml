@@ -1,0 +1,22 @@
+services:
+  k8s-refresher-app:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    image: kaanyalti760/k8s-refresher-app:latest
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+    restart: unless-stopped
+
+  k8s-refresher-auth:
+    build:
+      context: ./auth
+      dockerfile: Dockerfile
+    image: kaanyalti760/k8s-refresher-auth:latest
+    ports:
+      - "8081:8080"
+    environment:
+      - PORT=8080
+    restart: unless-stopped

@@ -1,0 +1,11 @@
+persistence:
+  enabled: true
+  size: 1Gi
+  # storageClass: local-path   # optional; omit to use cluster default
+
+env:
+  open:
+    DISABLE_API: false
+    STORAGE: local
+    STORAGE_LOCAL_ROOTDIR: /storage
+    ALLOW_OVERWRITE: "true"

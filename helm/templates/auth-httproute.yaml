@@ -1,0 +1,29 @@
+{{- if and .Values.auth.enabled (or (not (hasKey .Values.auth "route")) .Values.auth.route.enabled) }}
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: {{ include "k8s-refresher.fullname" . }}-auth
+  namespace: {{ .Values.global.namespace | default .Release.Namespace }}
+  labels:
+    {{- include "k8s-refresher.componentLabels" (dict "root" . "component" "auth") | nindent 4 }}
+spec:
+  parentRefs:
+    - name: {{ .Values.gateway.name }}
+      namespace: {{ .Values.gateway.namespace | default .Release.Namespace }}
+  {{- with .Values.auth.route.hostnames }}
+  hostnames:
+  {{- range . }}
+    - "{{ . }}"
+  {{- end }}
+  {{- end }}
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: {{ include "k8s-refresher.fullname" . }}-auth
+          port: {{ .Values.auth.service.port }}
+{{- end }}
+
+

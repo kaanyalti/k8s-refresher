@@ -1,0 +1,20 @@
+{{- if .Values.auth.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "k8s-refresher.fullname" . }}-auth
+  namespace: {{ .Values.global.namespace | default .Release.Namespace }}
+  labels:
+    {{- include "k8s-refresher.componentLabels" (dict "root" . "component" "auth") | nindent 4 }}
+spec:
+  type: {{ .Values.auth.service.type }}
+  ports:
+    - port: {{ .Values.auth.service.port }}
+      targetPort: {{ .Values.auth.service.targetPort }}
+      protocol: TCP
+      name: http
+  selector:
+    {{- include "k8s-refresher.selectorLabels" (dict "root" . "component" "auth") | nindent 4 }}
+{{- end }}
+
+

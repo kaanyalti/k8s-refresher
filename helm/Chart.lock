@@ -1,0 +1,9 @@
+dependencies:
+- name: postgresql
+  repository: https://charts.bitnami.com/bitnami
+  version: 15.5.38
+- name: pgadmin4
+  repository: https://helm.runix.net
+  version: 1.50.0
+digest: sha256:99f030da6456c3e2daa111bd25b573a733ea0f85d225421bab953e6a3351818f
+generated: "2025-09-21T23:42:36.034208+03:00"
